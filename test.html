@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: pink;
+        }
+
+
+/*<<<<<<<*/
+#game_noline::after {
+  content: '';
+  display: inline-block;
+  margin-left: 5px;
+  border: solid white;
+  border-width: 0 2px 2px 0; /* سماكة السهم */
+  padding: 3px; /* حجم السهم */
+  transform: rotate(45deg); /* اتجاه السهم للأسفل */
+  transition: transform 0.3s;
+  position: relative;
+    left: 4px;
+    bottom: 4px;
+}
+
+
+        /* تنسيق العنصر الذي يحتوي على القائمة المنسدلة */
+        .dropdown {
+          position: relative;
+          animation: zoomEffect 1.5s forwards;
+      }
+
+      .dropdown-menu {
+          display: block;
+          position: absolute;
+          top: 100%; /* يبدأ مباشرة تحت القائمة */
+          left: 0;
+          background-color: white;
+          color: #182e4b;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          padding: 10px 0;
+          border-radius: 5px;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-20px); /* إزاحة القائمة للأعلى */
+          transition: all 0.3s ease; /* تأثير الحركة */
+          margin-top: 11px;
+          margin-left: -16px;
+      }
+
+      /* روابط القائمة المنسدلة */
+      .dropdown-menu a {
+        display: block;
+        padding: 10px 20px;
+        color: #333;
+        text-decoration: none;
+        margin-right: 0px;
+        white-space: nowrap;
+      }
+
+      .dropdown-menu a:hover {
+          background-color: #f0f0f0;
+      }
+
+      /* عرض القائمة مع الأنيميشن */
+      .dropdown:hover .dropdown-menu {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0); /* إرجاع القائمة إلى مكانها الأصلي */
+      }
+
+      /* مثلث الزخرفة أعلى القائمة */
+      .dropdown-menu::before {
+          content: '';
+          position: absolute;
+          top: -7px; /* فوق القائمة */
+          left: 20px; /* تعديل موقع المثلث */
+          width: 0;
+          height: 0;
+          border-left: 10px solid transparent; /* جانب المثلث الأيسر */
+          border-right: 10px solid transparent; /* جانب المثلث الأيمن */
+          border-bottom: 10px solid white; /* لون المثلث */
+      }
+    </style>
+</head>
+<body>
+
+                <div class="dropdown">
+               <a href="#" class="nav_links" id="game_noline">خدمات إضافية</a>
+              <div class="dropdown-menu">
+                  <a class="nav_links" href="#games" id="list">حسابة المعدل</a>
+                  <a class="nav_links" href="#Tic" id="list">pdf تحويل الى</a>
+              </div>
+          </div>
+</body>
+</html>

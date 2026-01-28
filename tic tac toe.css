@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;700;900&display=swap');
+
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+}
+
+#Tic {
+  min-height: 100vh;
+  padding: 80px 20px;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: white;
+  position: relative;
+  border-bottom: 2px solid white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= MAIN CONTAINER ================= */
+.containerr {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+/* ================= TOOLS & STATS ================= */
+.tools,
+.stats {
+  width: 100%;
+  max-width: 380px;
+  padding: 14px 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-radius: 20px;
+  background: linear-gradient(#061423, #0d1f32);
+}
+
+.symbols i:nth-child(odd) {
+  color: #febf14;
+}
+
+.reset {
+  cursor: pointer;
+}
+
+.stats {
+  margin-top: 10px;
+}
+
+.player,
+.draws {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+label {
+  font-weight: 700;
+  font-size: 0.6em;
+}
+
+.stats span {
+  color: #febf14;
+}
+
+/* ================= BOARD ================= */
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cells {
+  display: flex;
+  justify-content: center;
+}
+
+/* ================= CELLS ================= */
+.cell {
+  width: min(26vw, 120px);
+  height: min(26vw, 120px);
+  margin: 6px;
+
+  background-color: #0d1f32;
+  border-radius: 20px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.5);
+
+  cursor: pointer;
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: clamp(2rem, 6vw, 4rem);
+}
+
+/* ================= LEVEL BUTTON ================= */
+
+/* ================= LEVEL POPUP ================= */
+
+
+#choices button {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+  padding: 14px;
+
+  background-color: #182e4b;
+  border-radius: 21px;
+  border: none;
+
+  color: white;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+#choices button:hover {
+  background-color: #315079;
+  box-shadow: 0 0 20px #6fc5ff50;
+}
+
+#choices button:active {
+  transform: scale(0.97);
+}
+
+/* ================= CLOSE ================= */
+.close {
+  position: absolute;
+  top: -20px;
+  right: 10px;
+  font-size: 40px;
+  cursor: pointer;
+  color: #eee;
+}
+
+.close:hover {
+  color: #000;
+}
+
+.vs {
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0 10px;
+}
+
+/* ================= OVERLAY RESULT ================= */
+
+
+#message {
+  width: min(92vw, 560px);
+  max-width: 560px;
+  min-height: 180px;
+  padding: clamp(14px, 3vw, 22px);
+  border-radius: 14px;
+  position: relative;
+  background-color: #061423;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  border-top: 1px solid #19375b;
+  border-bottom: 1px solid #19375b;
+  box-shadow: 0 10px 20px #000;
+}
+
+#message h2 {
+  color: #febf14;
+}
+
+#close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+}
+
+#fa {
+  font-size: 22px;
+  color: white;
+}
+
+#fa:hover {
+  color: #ffcc00;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 480px) {
+
+  .stats,
+  .tools {
+    font-size: 0.9em;
+  }
+
+  label {
+    font-size: 0.55em;
+  }
+}
+
+/* ===== Move Tic Tac Toe Level Button ===== */
+#choiceButton {
+  position: absolute;
+  z-index: 10000;
+  pointer-events: auto;
+  top: 30px;
+  /* أعلى اللعبة */
+  left: 50%;
+  transform: translateX(-50%);
+
+  z-index: 10;
+
+  padding: 10px 24px;
+  font-size: 1rem;
+
+  border-radius: 20px;
+  background: linear-gradient(#061423, #0d1f32);
+  color: white;
+
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ===== Adjust for small screens ===== */
+/* @media (max-width: 768px) {
+  #choiceButton {
+    top: 90px;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+  }
+} */
+
+@media (max-width: 480px) {
+  #choiceButton {
+    top: 80px;
+    font-size: 0.85rem;
+  }
+}
+
+
+@media (max-width: 768px) {
+  #choiceButton {
+    top: 32px;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+  }
+
+  .containerr {
+    margin-top: 10px;
+  }
+}
+
+
+/* ===== OVERLAY (يغطي الصفحة كاملة) ===== */
+#overlay {
+  position: fixed;
+  /* أهم سطر */
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  padding: clamp(12px, 3vw, 24px);
+
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+
+  display: none;
+  /* يظهر عند الضغط */
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 9990;
+  /* فوق كل شيء */
+}
+
+#overlay.show {
+  display: flex;
+  pointer-events: auto;
+}
+
+/* ===== MODAL (مربع المستويات) ===== */
+#choices {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) !important;
+  display: none;
+  width: min(92vw, 432px);
+  height: auto;
+  max-height: 90vh;
+  overflow: auto;
+  background-color: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10000 !important;
+  padding: clamp(14px, 3vw, 20px);
+  text-align: center;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: linear-gradient(to bottom, hsl(214deg 64.57% 71.34%), hsl(237deg 26.16% 51.44%));
+
+}
+
+/* ===== زر الإغلاق X ===== */
+#closeButton {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+
+  font-size: clamp(24px, 6vw, 32px);
+  color: white;
+  cursor: pointer;
+
+  z-index: 10000;
+}
+
+#closeButton:hover {
+  color: #ffcc00;
+}
+
+/* ===== أزرار الاختيار ===== */
+#choices button {
+  width: 100%;
+  padding: clamp(10px, 2.6vw, 14px);
+
+  border-radius: 20px;
+  border: none;
+
+  background: #182e4b;
+  color: white;
+  font-size: clamp(0.95rem, 2.4vw, 1rem);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 12px);
+
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+/* Images inside level buttons */
+.choice-option img {
+  width: clamp(28px, 8vw, 44px);
+  height: auto;
+}
+
+.vs {
+  font-size: clamp(0.9rem, 3.2vw, 1.25rem);
+}
+
+#choices button:hover {
+  background: #315079;
+  box-shadow: 0 0 18px #6fc5ff55;
+  transform: scale(1.03);
+}
+
+/* ===== Animation ===== */
+@keyframes popup {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

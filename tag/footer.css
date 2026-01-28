@@ -1,0 +1,177 @@
+footer{
+    height: 300px;
+    padding-top: 60px;
+    border-bottom: 6px solid white;
+}
+
+.footerContainer{
+    display: flex  ;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        position: relative;
+
+}
+
+.fotElement{
+    display: inline-block;
+}
+
+#footer_icon{
+    width: 50px;
+}
+
+.footer_title{
+    font-size: 28px;
+    font-style: italic;
+    font-weight: bold;
+    position: relative;
+    bottom: 14px;
+}
+
+.about{
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.aboutPa{
+    margin-top: 20px;
+    font-weight: bold;
+}
+.Information{
+    font-size: 24px;
+    font-weight: bold;
+}
+.InformationElment1{
+    font-weight: bold;
+    margin-top: 20px;
+    display: inline-block;
+}
+.InformationElment2{
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+.FollowP{
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+.wrapper {
+    display: inline-flex;
+        list-style: none;
+        height: 120px;
+        width: 100%;
+        padding-top: 8px;
+        font-family: "Poppins", sans-serif;
+        justify-content: center;
+        position: relative;
+        right: 54px;
+  }
+  
+  .wrapper .icon {
+    position: relative;
+    background: #fff;
+    border-radius: 50%;
+    margin: 10px;
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    color: #182e4b;
+  }
+  
+  .wrapper .tooltip {
+    position: absolute;
+    top: 0;
+    font-size: 14px;
+    background: #fff;
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 5px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  .wrapper .tooltip::before {
+    position: absolute;
+    content: "";
+    height: 8px;
+    width: 8px;
+    background: #fff;
+    bottom: -3px;
+    left: 50%;
+    transform: translate(-50%) rotate(45deg);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  .wrapper .icon:hover .tooltip {
+    top: -45px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  
+  .wrapper .icon:hover span,
+  .wrapper .icon:hover .tooltip {
+    text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+  }
+  
+  .wrapper .facebook:hover,
+  .wrapper .facebook:hover .tooltip,
+  .wrapper .facebook:hover .tooltip::before {
+    background: #1877f2;
+    color: #fff;
+  }
+  
+  .wrapper .twitter:hover,
+  .wrapper .twitter:hover .tooltip,
+  .wrapper .twitter:hover .tooltip::before {
+    background: #1da1f2;
+    color: #fff;
+  }
+  
+  .wrapper .instagram:hover,
+  .wrapper .instagram:hover .tooltip,
+  .wrapper .instagram:hover .tooltip::before {
+    background: #e4405f;
+    color: #fff;
+  }
+  
+
+  footer::after {
+    content: "";
+    position: absolute;
+    bottom: -2630px;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 0 200px 200px;
+    border-color: transparent transparent white transparent;
+    pointer-events: none;
+}
+
+/* .trianglee {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-left: 200px solid transparent; /* عرض المثلث 
+    border-bottom: 200px solid #51c2ba; /* لون المثلث 
+} */

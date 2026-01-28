@@ -1,0 +1,679 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  background: linear-gradient(
+    to top,
+    hsl(214, 47%, 23%),
+    hsl(237, 49%, 15%)
+  );
+  min-height: 100vh;
+  color: #ffffff;
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+  height: 90px;
+  background-color: transparent;
+  border-bottom: 1px solid white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10000;
+  transition: background-color 0.3s ease;
+}
+
+nav.scrolled {
+  background: linear-gradient(
+    to top,
+    hsl(214deg 55.63% 63.39% / 97%),
+    hsl(237deg 49% 15%)
+  );
+}
+#nav_icon {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    bottom: 35px;
+    left: 39px;
+    transform: rotate(0deg);
+    transition: transform 1s ease-in-out;
+}
+/* =========================
+   LOGO & TITLE
+========================= */
+.nav_logo {
+  position: absolute;
+  top: 31px;
+  left: 45px;
+  width: 42px;
+  opacity: 0;
+  animation: slideUp 1.5s ease-out forwards,
+             pulse 1.2s ease-in-out infinite 1.5s;
+}
+
+.nav_title {
+  position: absolute;
+  top: 34px;
+  left: 99px;
+  font-size: 29px;
+  font-style: italic;
+  font-weight: bold;
+  opacity: 0;
+  animation: fadeSlide 1s ease-in-out forwards;
+}
+
+/* =========================
+   NAV LIST (DESKTOP)
+========================= */
+.nav_list {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 63px;
+  padding-top: 42px;
+  padding-right: 60px;
+}
+
+.list_items {
+  list-style: none;
+  animation: zoomEffect 1.5s forwards;
+}
+
+.nav_links,
+#game_noline {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  font-size: 20px;
+  transition: 0.3s;
+}
+
+.nav_links::before,
+#game_noline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  height: 2px;
+  width: 0;
+  background-color: white;
+  transition: 0.3s;
+}
+
+.nav_links:hover::before,
+#game_noline:hover::before {
+  width: 100%;
+}
+
+#game_noline::after {
+  content: '';
+  margin-left: 5px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  padding: 3px;
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+/* =========================
+   DROPDOWN (DESKTOP)
+========================= */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  background-color: white;
+  color: #182e4b;
+  padding: 10px 0;
+  border-radius: 5px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px);
+  transition: 0.3s;
+  margin-top: 11px;
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: #333;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f0f0f0;
+}
+
+/* =========================
+   MOBILE MENU BUTTON
+========================= */
+.menu-toggle {
+  display: none;
+  position: absolute;
+  right: 25px;
+  top: 32px;
+  width: 30px;
+  height: 22px;
+  cursor: pointer;
+  z-index: 20000;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: white;
+  margin-bottom: 5px;
+  border-radius: 3px;
+}
+
+/* =========================
+   MOBILE NAV
+========================= */
+@media (max-width: 900px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav_list {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(
+      to bottom,
+      hsl(214, 47%, 23%),
+      hsl(237, 49%, 15%)
+    );
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding-top: 80px;
+    transition: right 0.4s ease;
+    z-index: 15000;
+  }
+
+  .nav_list.active {
+    right: 0;
+  }
+
+  .nav_links,
+  #game_noline {
+    font-size: 22px;
+  }
+
+  /* Dropdown mobile */
+  .dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin-top: 10px;
+  }
+
+  .dropdown-menu a {
+    color: white;
+    padding: 8px 0;
+  }
+}
+
+/* =========================
+   HOME SECTION
+========================= */
+.conta {
+  min-height: 80vh;
+  padding-top: 110px;
+  padding-bottom: 50px;
+  border-bottom: 1px solid white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =========================
+   TEXTS
+========================= */
+.hello_paragraph {
+  font-size: 36px;
+  font-weight: bold;
+  font-style: italic;
+  text-align: center;
+}
+
+.title-discribe {
+  font-size: 22px;
+  text-align: center;
+  padding: 28px;
+  font-style: italic;
+}
+
+.choose-paragraph {
+  font-size: 26px;
+  text-align: center;
+  padding-top: 72px;
+}
+
+/* =========================
+   CARDS CONTAINER
+========================= */
+.choose_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   GAME CARDS
+========================= */
+.rock_animation_container,
+.tic_animation_container {
+  width: 301px;
+  height: 301px;
+  border-radius: 42px;
+  padding: 30px;
+  background: linear-gradient(
+    to bottom,
+    hsl(214deg 64.57% 71.34%),
+    hsl(237deg 26.16% 51.44%)
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.game-visual {
+  height: 220px;          /* مساحة ثابتة */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   ANIMATIONS AREA
+========================= */
+#Rock_animation {
+  width: 270px;
+  height: 284px;
+}
+
+#tic_animation {
+  width: 220px;
+  height: 272px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+/* .rock-btn,
+.tic-btn {
+  width: 120px;
+  height: 40px;
+  background-color: #182e4b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+} */
+.rock-btn:hover,
+.tic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+}
+
+.rock-btn:active,
+.tic-btn:active {
+  transform: scale(0.96);
+}
+
+/* =========================
+   MOBILE CARDS
+========================= */
+@media (max-width: 600px) {
+  .choose_container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .rock_animation_container,
+  .tic_animation_container {
+    width: 92%;
+    height: auto;
+  }
+
+  #Rock_animation,
+  #tic_animation {
+    height: 200px;
+  }
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+@keyframes zoomEffect {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1.1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* =========================
+   START GAME BUTTONS
+========================= */
+.rock-btn,
+.tic-btn {
+    position: relative;
+  z-index: 10;
+width: 165px;
+height: 52px;
+
+  margin: 0 auto;                 /* توسيط الزر */
+  background: linear-gradient(
+    to right,
+    hsl(214, 47%, 35%),
+    hsl(237, 49%, 20%)
+  );
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hover */
+.rock-btn:hover,
+.tic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(
+    to right,
+    hsl(214, 60%, 45%),
+    hsl(237, 55%, 25%)
+  );
+  width: 165px;
+height: 52px;
+
+}
+
+/* Active (click) */
+.rock-btn:active,
+.tic-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+#Rock_animation,
+#tic_animation {
+  pointer-events: none;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 600px) {
+  .rock-btn,
+  .tic-btn {
+    width: 160px;
+    height: 44px;
+    font-size: 16px;
+  }
+}
+
+
+
+
+
+
+
+/* ================= MOBILE NAV DRAWER ================= */
+@media (max-width: 768px) {
+
+  /* Overlay */
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s;
+    z-index: 9998;
+  }
+
+  .nav-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Side Nav */
+  .nav_list {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 70%;
+    max-width: 320px;
+
+    background: linear-gradient(
+      to bottom,
+      hsl(214, 47%, 23%),
+      hsl(237, 49%, 15%)
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+
+    padding: 40px 30px;
+
+    transform: translateX(100%);
+    transition: 0.4s ease;
+    z-index: 9999;
+  }
+
+  .nav_list.active {
+    transform: translateX(0);
+  }
+
+  /* Links */
+  .nav_links {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    padding: 12px 10px;
+    border-radius: 12px;
+    transition: 0.3s;
+  }
+
+  .nav_links:hover {
+    background: rgba(255,255,255,0.15);
+  }
+
+
+#navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+
+ .nav-brand {
+    gap: 8px;
+  }
+
+  #nav_icon {
+    width: 45px;
+    position: relative;
+    bottom: 5px;
+    left: 19px;
+  }
+
+  .nav_title {
+    font-size: 18px;
+  }
+}
+
+
+
+/* ===== START GAME BUTTON (Shared Style) ===== */
+.tic-btn,
+.rock-btn {
+  position: relative;
+  width: 140px;
+  height: 44px;
+
+  background-color: #182e4b;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  transition: transform 0.2s ease;
+}
+
+/* ===== Border Animation ===== */
+.tic-btn::before,
+.rock-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+
+  width: 148px;
+  height: 52px;
+
+  border-radius: 12px;
+  background: linear-gradient(
+    to bottom,
+    hsl(214, 64%, 72%),
+    hsl(237, 26%, 52%)
+  );
+
+  z-index: -2;
+  pointer-events: none;
+
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ===== Glow ===== */
+.tic-btn::after,
+.rock-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    hsl(214, 64%, 72%),
+    hsl(237, 26%, 52%)
+  );
+
+  transform: scale(0.95);
+  filter: blur(12px);
+  z-index: -3;
+}
+
+/* ===== Hover Effects ===== */
+.tic-btn:hover::before,
+.rock-btn:hover::before {
+  transform: rotate(-180deg);
+}
+
+.tic-btn:hover,
+.rock-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== Active ===== */
+.tic-btn:active::before,
+.rock-btn:active::before {
+  transform: scale(0.75);
+}
+
+.tic-btn:active,
+.rock-btn:active {
+  transform: translateY(0);
+}
+@media (max-width: 480px) {
+  .tic-btn,
+  .rock-btn {
+    width: 130px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .tic-btn::before,
+  .rock-btn::before {
+    width: 138px;
+    height: 48px;
+  }
+}
